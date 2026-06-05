@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mother's Day Aai ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd6e7 25%, #ffcccb 50%, #f8d7da 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #5a2d82;
+        }
+
+        /* Floating hearts and sparkles */
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff69b4;
+            animation: floatHearts 8s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 15px;
+            color: #ffd700;
+            animation: sparkleFloat 6s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatHearts {
+            0% { 
+                transform: translateY(100vh) rotate(0deg) scale(0.5); 
+                opacity: 0; 
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100px) rotate(360deg) scale(1); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes sparkleFloat {
+            0% { 
+                transform: translateY(100vh) rotate(0deg); 
+                opacity: 0; 
+            }
+            10% { opacity: 1; }
+            100% { 
+                transform: translateY(-100px) rotate(720deg); 
+                opacity: 0; 
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+            margin-bottom: 50px;
+            animation: glowPulse 3s ease-in-out infinite alternate;
+            cursor: default;
+        }
+
+        @keyframes glowPulse {
+            0% { 
+                text-shadow: 0 0 20px rgba(255, 105, 180, 0.5), 0 0 40px rgba(255, 105, 180, 0.3);
+            }
+            100% { 
+                text-shadow: 0 0 30px rgba(255, 105, 180, 0.8), 0 0 60px rgba(255, 105, 180, 0.5);
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .cute-btn {
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Poppins', sans-serif;
+            min-width: 180px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-letter {
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+            color: white;
+        }
+
+        .btn-fireworks {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #8b4513;
+        }
+
+        .btn-message {
+            background: linear-gradient(45deg, #e6e6fa, #dda0dd);
+            color: #4b0082;
+        }
+
+        .cute-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.6);
+        }
+
+        .cute-btn:active {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        /* Letter Game Screen */
+        .letter-game {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 248, 250, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .game-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: #ff69b4;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .balloons-container {
+            position: relative;
+            height: 60vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 25px;
+            flex-wrap: wrap;
+            max-width: 800px;
+        }
+
+        .balloon {
+            width: 80px;
+            height: 100px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            animation: floatBalloons 4s ease-in-out infinite;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .balloon:hover {
+            transform: scale(1.1);
+        }
+
+        .balloon-string {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 60px;
+            background: #333;
+            border-radius: 1px;
+        }
+
+        .balloon:nth-child(1) { background: linear-gradient(45deg, #ff6b9d, #c44569); animation-delay: 0s; }
+        .balloon:nth-child(2) { background: linear-gradient(45deg, #a8e6cf, #88d8a3); animation-delay: 0.5s; }
+        .balloon:nth-child(3) { background: linear-gradient(45deg, #ffd93d, #ffcc00); animation-delay: 1s; }
+        .balloon:nth-child(4) { background: linear-gradient(45deg, #ff9ff3, #f368e0); animation-delay: 1.5s; }
+        .balloon:nth-child(5) { background: linear-gradient(45deg, #4ecdc4, #44a08d); animation-delay: 2s; }
+        .balloon:nth-child(6) { background: linear-gradient(45deg, #ffecd2, #fcb69f); animation-delay: 0.2s; }
+        .balloon:nth-child(7) { background: linear-gradient(45deg, #a8edea, #fed6e3); animation-delay: 0.7s; }
+        .balloon:nth-child(8) { background: linear-gradient(45deg, #ff9a9e, #fecfef); animation-delay: 1.2s; }
+        .balloon:nth-child(9) { background: linear-gradient(45deg, #d299c2, #fef9d7); animation-delay: 1.7s; }
+        .balloon:nth-child(10){ background: linear-gradient(45deg, #f093fb, #f5576c); animation-delay: 2.3s; }
+
+        @keyframes floatBalloons {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* WRONG BALLOON BLAST ANIMATION */
+        .blast-particles {
+            position: absolute;
+            pointer-events: none;
+            font-size: 20px;
+            z-index: 1001;
+        }
+
+        /* Letter Reveal */
+        .letter-card {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.4);
+            border: 3px solid rgba(255, 105, 180, 0.3);
+            text-align: center;
+            animation: letterGlow 2s ease-out;
+        }
+
+        @keyframes letterGlow {
+            0% { 
+                transform: translate(-50%, -50%) scale(0.3); 
+                opacity: 0;
+                box-shadow: 0 0 0 rgba(255, 105, 180, 0);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 25px 50px rgba(255, 105, 180, 0.6);
+            }
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff69b4;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .letter-text {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #8b5a7b;
+            font-weight: 300;
+            margin-bottom: 30px;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ff69b4;
+            font-weight: 700;
+            text-align: right;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        /* Fireworks Page */
+        .fireworks-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f0f23);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .fireworks-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 5rem);
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fireworksGlow 2s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes fireworksGlow {
+            0% { filter: drop-shadow(0 0 10px #ffd700); }
+            100% { filter: drop-shadow(0 0 30px #ffd700); }
+        }
+
+        /* Cute Messages */
+        .cute-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 30px;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(255, 182, 193, 0.5);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            z-index: 1000;
+            animation: messagePop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 90vw;
+        }
+
+        @keyframes messagePop {
+            0% { 
+                transform: translate(-50%, -50%) scale(0); 
+                opacity: 0;
+            }
+            100% { 
+                transform: translate(-50%, -50%) scale(1); 
+                opacity: 1;
+            }
+        }
+
+        .message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: #ff69b4;
+            margin-bottom: 25px;
+            animation: textBounce 1s ease;
+            line-height: 1.2;
+        }
+
+        @keyframes textBounce {
+            0%, 60%, 100% { transform: scale(1); }
+            30% { transform: scale(1.1); }
+        }
+
+        .back-btn {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 105, 180, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .buttons { gap: 15px; }
+            .cute-btn { 
+                padding: 18px 30px; 
+                font-size: 1rem;
+                min-width: 160px;
+            }
+            .balloons-container { gap: 20px; padding: 0 10px; }
+            .balloon { width: 70px; height: 90px; }
+            .letter-card { padding: 25px; margin: 10px; }
+            .letter-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Page -->
+    <div class="container" id="mainPage">
+        <h1 class="main-title">Happy Mother's Day Aai ❤️</h1>
+        <div class="buttons">
+            <button class="cute-btn btn-letter" onclick="startLetterGame()">✉️ Letter</button>
+            <button class="cute-btn btn-fireworks" onclick="showFireworks()">🎆 Fireworks Surprise</button>
+            <button class="cute-btn btn-message" onclick="showCuteMessage()">💕 Cute Message</button>
+        </div>
+    </div>
+
+    <!-- Letter Game -->
+    <div class="letter-game" id="letterGame">
+        <h2 class="game-title">Find the Special Letter! 🎈</h2>
+        <div class="balloons-container" id="balloonsContainer"></div>
+        <div class="letter-card" id="letterCard">
+            <h3 class="letter-title">💌 Special Letter for Aai 💌</h3>
+            <div class="letter-text">
+Dear Aai,
+
+Happy Mother's Day ❤️
+
+Thank you for always being there for me no matter what happens. You always support me, care for me, and make my life better every single day. I know I don't always say it, but I really appreciate everything you do for me and our family.
+
+You are the strongest person I know, and I feel lucky to have a mother like you. Whenever I am sad, stressed, or tired, you always make me feel better. Your love and care mean everything to me.
+
+I promise I will work hard and make you proud one day. You deserve all the happiness in the world.
+
+Thank you for being my Aai ❤️
+
+            </div>
+            <div class="signature">
+Love,<br>
+<span style="font-size: 2rem; color: #ff1493;">Aaryaveer</span> ❤️
+            </div>
+            <button class="back-btn" onclick="closeLetterGame()">← Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Fireworks Page -->
+    <div class="fireworks-page" id="fireworksPage">
+        <h1 class="fireworks-title">Happy Mother's Day Aai ❤️</h1>
+        <button class="back-btn" onclick="closeFireworks()" style="background: linear-gradient(45deg, #ffd700, #ffed4e); color: #8b4513; margin-top: 30px;">← Back Home</button>
+    </div>
+
+    <!-- Cute Message -->
+    <div class="cute-message" id="cuteMessage">
+        <div class="message-text" id="messageText"></div>
+        <button class="back-btn" onclick="closeCuteMessage()">← Another Message</button>
+    </div>
+
+    <script>
+        // Floating animations
+        function createFloatingElement() {
+            const hearts = ['💖', '💕', '💗', '🌸', '✨'];
+            const isHeart = Math.random() > 0.5;
+            const elem = document.createElement('div');
+            
+            if (isHeart) {
+                elem.className = 'floating-heart';
+                elem.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            } else {
+                elem.className = 'sparkle';
+                elem.innerHTML = '✨';
+            }
+            
+            elem.style.left = Math.random() * 100 + 'vw';
+            elem.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            
+            document.body.appendChild(elem);
+            
+            setTimeout(() => elem.remove(), 10000);
+        }
+
+        setInterval(createFloatingElement, 800);
+
+        // Letter Game
+        let correctBalloon = Math.floor(Math.random() * 10);
+
+        function startLetterGame() {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('letterGame').style.display = 'flex';
+            
+            const container = document.getElementById('balloonsContainer');
+            container.innerHTML = '';
+            
+            correctBalloon = Math.floor(Math.random() * 10);
+            
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.dataset.index = i;
+                balloon.innerHTML = '<div class="balloon-string"></div>';
+                balloon.onclick = (e) => popBalloon(e);
+                container.appendChild(balloon);
+            }
+        }
+
+        function popBalloon(event) {
+            const balloon = event.currentTarget;
+            const index = parseInt(balloon.dataset.index);
+            
+            if (index === correctBalloon) {
+                // CORRECT BALLOON - show letter with gentle pop
+                balloon.style.transform = 'scale(1.3)';
+                balloon.style.transition = 'transform 0.3s ease';
+                
+                setTimeout(() => {
+                    document.getElementById('balloonsContainer').style.display = 'none';
+                    document.getElementById('letterCard').style.display = 'block';
+                }, 300);
+            } else {
+                // WRONG BALLOON - BLAST EFFECT with particles
+                const rect = balloon.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                
+                // Balloon blast animation
+                balloon.style.transform = 'scale(1.5) rotate(720deg)';
+                balloon.style.opacity = '0';
+                balloon.style.transition = 'all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                
+                // Create blast particles
+                createBlastParticles(x, y, balloon);
+                
+                // Remove balloon after animation
+                setTimeout(() => {
+                    balloon.remove();
+                }, 400);
+            }
+        }
+
+        function createBlastParticles(x, y, balloon) {
+            const particles = ['💥', '✨', '🌟', '💨', '🎇', '⭐'];
+            const gameContainer = document.getElementById('letterGame');
+            
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'blast-particles';
+                particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.position = 'fixed';
+                gameContainer.appendChild(particle);
+                
+                // Random blast direction and speed
+                const angle = (Math.PI * 2 * i) / 12;
+                const velocity = 150 + Math.random() * 100;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                particle.animate([
+                    { 
+                        transform: 'translate(0, 0) scale(1)', 
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translate(${vx}px, ${vy}px) scale(0)`, 
+                        opacity: 0 
+                    }
+                ], {
+                    duration: 800 + Math.random() * 400,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => particle.remove();
+            }
+        }
+
+        function closeLetterGame() {
+            document.getElementById('letterGame').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'flex';
+            document.getElementById('letterCard').style.display = 'none';
+            document.getElementById('balloonsContainer').style.display = 'flex';
+        }
+
+        // Fireworks
+        function showFireworks() {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('fireworksPage').style.display = 'flex';
+            
+            launchFireworks();
+        }
+
+        function launchFireworks() {
+            const fireworksPage = document.getElementById('fireworksPage');
+            
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.style.position = 'fixed';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.top = '10vh';
+                firework.style.fontSize = '40px';
+                firework.style.pointerEvents = 'none';
+                firework.style.zIndex = '1001';
+                
+                const colors = ['💥', '✨', '🌟', '🎇', '🎆', '⭐', '🎊', '🎉'];
+                firework.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+                
+                fireworksPage.appendChild(firework);
+                
+                firework.animate([
+                    { transform: 'scale(0) rotate(0deg)', opacity: 1 },
+                    { transform: 'scale(2.5) rotate(180deg)', opacity: 1 },
+                    { transform: 'scale(1.2) rotate(360deg)', opacity: 0.8 },
+                    { transform: 'scale(0.5) rotate(720deg)', opacity: 0 }
+                ], {
+                    duration: 2500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => firework.remove();
+            }
+            
+            const fireworksInterval = setInterval(createFirework, 250);
+            setTimeout(() => clearInterval(fireworksInterval), 10000);
+            
+            // Continuous fireworks
+            setTimeout(() => launchFireworks(), 5000);
+        }
+
+        function closeFireworks() {
+            document.getElementById('fireworksPage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'flex';
+            document.getElementById('fireworksPage').innerHTML = `
+                <h1 class="fireworks-title">Happy Mother's Day Aai ❤️</h1>
+                <button class="back-btn" onclick="closeFireworks()" style="background: linear-gradient(45deg, #ffd700, #ffed4e); color: #8b4513; margin-top: 30px;">← Back Home</button>
+            `;
+        }
+
+        // Cute Messages
+        const messages = [
+            "You are the best Aai ❤️",
+            "Thank you for everything ❤️",
+            "I love you Aai ❤️",
+            "You make me smile everyday 🌸",
+            "Best mom in the world! 💕",
+            "Aai you are my superhero ❤️",
+            "Thank you for your love 💖"
+        ];
+
+        function showCuteMessage() {
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('messageText').textContent = randomMsg;
+            document.getElementById('cuteMessage').style.display = 'block';
+        }
+
+        function closeCuteMessage() {
+            document.getElementById('cuteMessage').style.display = 'none';
+            // Show new message after short delay
+            setTimeout(showCuteMessage, 200);
+        }
+
+        // Button click sounds
+        document.querySelectorAll('.cute-btn').forEach(btn => {
+            btn.addEventListener('click', playClickSound);
+        });
+
+        function playClickSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.1);
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // Preload audio context
+        document.addEventListener('click', function() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }, { once: true });
+    </script>
+</body>
+</html>
